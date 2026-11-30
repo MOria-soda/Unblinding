@@ -1,4 +1,5 @@
 using UnityEngine;
+using TMPro;
 
 public class EchoTarget : MonoBehaviour
 {
@@ -14,10 +15,36 @@ public class EchoTarget : MonoBehaviour
             Debug.LogError("Echo particles not assigned.", this);
             return;
         }
+        TMP_Text[] textComponents = GetComponentsInChildren<TMP_Text>();
+
+        foreach (TMP_Text text in textComponents)//for the mainmenu visual effects.
+        {
+            text.ForceMeshUpdate();
+            TMP_TextInfo textInfo = text.textInfo;
+
+            foreach (TMP_MeshInfo meshInfo in textInfo.meshInfo)
+            {
+                if(meshInfo.vertices == null || meshInfo.triangles == null || meshInfo.triangles.Length < 3)
+                    continue;
+
+                Mesh mesh = new Mesh();
+
+                mesh.vertices = meshInfo.vertices;
+                mesh.triangles = meshInfo.triangles;
+
+                SampleMesh(mesh, text.transform);
+
+                Destroy(mesh);
+            }
+        }
+
         MeshFilter[] meshFilters = GetComponentsInChildren<MeshFilter>();
 
         foreach (MeshFilter filter in meshFilters)
         {
+            if(filter.GetComponent<TMP_Text>() != null)
+                continue;
+
             // Process each mesh filter to create echo points
             if (filter.sharedMesh == null)
                 continue;
