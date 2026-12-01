@@ -23,6 +23,7 @@ public class CreateEchoController : MonoBehaviour
 
     void TryEcho()
     {
+        
         if (Time.time < nextEchoTime)
         {
             return;//sound checker is cooling down.
