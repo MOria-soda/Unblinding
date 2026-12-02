@@ -295,7 +295,7 @@ MonoBehaviour:
   menuCanvasGroup: {fileID: 1701910522}
   revealDelay: 0.3
   fadeDuration: 1.5
-  gameSceneName: MainScene
+  gameSceneName: Huang
 --- !u!4 &403318606
 Transform:
   m_ObjectHideFlags: 0
