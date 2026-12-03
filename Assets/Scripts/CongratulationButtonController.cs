@@ -6,6 +6,7 @@ public class CongratulationButtonController : MonoBehaviour
     public GameObject Panel;
     public GameObject QuitButton;
     public GameObject ReturnMenu;
+    public GameObject PanelPause;
 
     public void QuitApplication()
     {
@@ -30,5 +31,14 @@ public class CongratulationButtonController : MonoBehaviour
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene("MainMenu");
+    }
+
+    void update()
+    {
+        if (Input.GetKeyDown("escape"))
+        {
+            print("esc input");
+            PanelPause.SetActive(true);
+        }
     }
 }
