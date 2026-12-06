@@ -7,6 +7,7 @@ public class SoundTrigger : MonoBehaviour
     public float triggerRadius = 5f; // Radius within which the player can trigger the sound
     public float minDistance = 1f; // Minimum distance for the sound to be heard
     public float maxDistance = 10f; // Maximum distance for the sound to be heard
+    public GameObject endPanel;
 
     private AudioSource audioSource;
     private SphereCollider triggerCollider;
@@ -63,7 +64,14 @@ public class SoundTrigger : MonoBehaviour
         {
             nextTrigger.Activate();
         }
-        
+        else
+        {
+            Debug.Log("No next SoundTrigger to activate. So activating the end soundTrigger.");
+            
+            endPanel.SetActive(true);
+            Time.timeScale = 0f;
+        }
+
         gameObject.SetActive(false); // Deactivate the current SoundTrigger object
     }
 }
