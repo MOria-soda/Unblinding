@@ -70,6 +70,9 @@ public class SoundTrigger : MonoBehaviour
             
             endPanel.SetActive(true);
             Time.timeScale = 0f;
+
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;// Unlock the cursor and make it visible
         }
 
         gameObject.SetActive(false); // Deactivate the current SoundTrigger object

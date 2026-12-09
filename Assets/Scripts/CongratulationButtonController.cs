@@ -19,6 +19,7 @@ public class CongratulationButtonController : MonoBehaviour
     public void QuitButtonApplication()
     {
         Panel.SetActive(true);
+        print("you have quit!");
         Application.Quit();
     }
 
@@ -30,15 +31,21 @@ public class CongratulationButtonController : MonoBehaviour
     public void BackToMenu()
     {
         Time.timeScale = 1f;
+        print("you have returned to the menu!");
         SceneManager.LoadScene("MainMenu");
     }
 
-    void update()
+    void Update()
     {
         if (Input.GetKeyDown("escape"))
         {
             print("esc input");
             PanelPause.SetActive(true);
+
+            Time.timeScale = 0f;// Pause the game
+
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;// Unlock the cursor and make it visible
         }
     }
 }
